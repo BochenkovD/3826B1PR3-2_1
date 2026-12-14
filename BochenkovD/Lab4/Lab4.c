@@ -49,7 +49,7 @@ int main() {
             int barcode_ok = 0;
             while (barcode_ok == 0) {
                 printf("Enter the barcode (exactly 4 digits): ");
-                scanf("%s", barcodes[count_products]);
+                scanf("%4s", barcodes[count_products]);
                 while ((c = getchar()) != '\n' && c != EOF) {}
 
                 if (strlen(barcodes[count_products]) != 4) {
@@ -67,13 +67,23 @@ int main() {
                 }
             }
 
+            if (barcode_ok == 1) {
+                for (j = 0; j < count_products; j++) {
+                    if (strcmp(barcodes[j], barcodes[count_products]) == 0) {
+                        barcode_ok = 0;
+                        printf("Error: this barcode already exists!\n");
+                        break;
+                    }
+                }
+            }
+
             printf("Enter the name: ");
-            scanf(" %[^\n]", names[count_products]);
+            scanf(" %99[^\n]", names[count_products]);
             while ((c = getchar()) != '\n' && c != EOF) {}
 
             while (strlen(names[count_products]) == 0) {
                 printf("Error: name cannot be empty. Enter the name: ");
-                scanf(" %[^\n]", names[count_products]);
+                scanf(" %99[^\n]", names[count_products]);
                 while ((c = getchar()) != '\n' && c != EOF) {}
             }
 
@@ -166,6 +176,7 @@ int main() {
 
             int total_sum = 0;
             int total_discount = 0;
+            int total_without_discount = 0;
 
             for (i = 0; i < cart_count; i++) {
                 int product_index = cart[i];
@@ -182,9 +193,11 @@ int main() {
 
                 total_sum += final_price;
                 total_discount += discount_rub;
+                total_without_discount += sum_without_discount;
             }
 
             printf("-------------------------\n");
+            printf("Total without discount: %d rub\n", total_without_discount);
             printf("Total discount: %d rub\n", total_discount);
             printf("TOTAL TO PAY: %d rub\n", total_sum);
             break;
@@ -199,6 +212,7 @@ int main() {
             else {
                 int total_sum = 0;
                 int total_discount = 0;
+                int total_without_discount = 0;
 
                 for (i = 0; i < cart_count; i++) {
                     int product_index = cart[i];
@@ -213,10 +227,12 @@ int main() {
                     printf("%s - %d rub - %d pcs - %d%% - %d rub\n",
                         names[product_index], price, quantity, discount, final_price);
 
+                    total_without_discount += sum_without_discount;
                     total_sum += final_price;
                     total_discount += discount_rub;
                 }
                 printf("-------------------------\n");
+                printf("Total without discount: %d rub\n", total_without_discount);
                 printf("Total discount: %d rub\n", total_discount);
                 printf("TOTAL TO PAY: %d rub\n", total_sum);
             }
